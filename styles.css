@@ -149,14 +149,38 @@ body {
   bottom: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  /* 실제 이미지를 사용하려면 아래 주석을 해제하고 이미지 경로를 입력하세요 */
-  /* background-image: url('images/hero-background.jpg'); */
-  background-image: url('data:image/svg+xml,<svg width="1920" height="1080" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23667eea;stop-opacity:1" /><stop offset="100%" style="stop-color:%23764ba2;stop-opacity:1" /></linearGradient><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="1920" height="1080" fill="url(%23grad1)"/><rect width="1920" height="1080" fill="url(%23grid)" opacity="0.3"/></svg>');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #475569 100%);
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+    linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
   z-index: 0;
+  overflow: hidden;
+}
+
+.hero-background::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.03) 2px,
+      rgba(255, 255, 255, 0.03) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(255, 255, 255, 0.03) 2px,
+      rgba(255, 255, 255, 0.03) 4px
+    );
+  z-index: 1;
 }
 
 .hero-background::after {
@@ -166,7 +190,67 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+
+.code-pattern {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  transform: translateY(-50%);
+  font-family: 'Courier New', 'Monaco', 'Consolas', monospace;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.6);
+  z-index: 1;
+  opacity: 0.4;
+  animation: fadeInCode 1s ease-in;
+}
+
+.code-line {
+  white-space: nowrap;
+  margin-bottom: 0.5rem;
+}
+
+.code-keyword {
+  color: #c792ea;
+  font-weight: 600;
+}
+
+.code-variable {
+  color: #82aaff;
+}
+
+.code-property {
+  color: #7fdbca;
+}
+
+.code-string {
+  color: #c3e88d;
+}
+
+.code-function {
+  color: #ffcb6b;
+}
+
+@keyframes fadeInCode {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(-20px);
+  }
+  to {
+    opacity: 0.4;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .code-pattern {
+    font-size: 0.7rem;
+    left: 5%;
+    opacity: 0.3;
+  }
 }
 
 .hero-content {
@@ -233,11 +317,19 @@ body {
   color: var(--text-primary);
 }
 
+.contact .section-title {
+  color: #000000;
+}
+
 .section-subtitle {
   text-align: center;
   color: var(--text-secondary);
   font-size: 1.1rem;
   margin-bottom: 3rem;
+}
+
+.contact .section-subtitle {
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .projects-grid {
@@ -272,17 +364,29 @@ body {
   );
 }
 
-.project-placeholder {
+.project-thumb {
   width: 100%;
   height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: transform 0.4s ease;
 }
 
-.project-placeholder svg {
-  width: 100%;
-  height: 100%;
+.project-card:hover .project-thumb {
+  transform: scale(1.05);
+}
+
+.project-thumb-1 {
+  background-image: url('https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=80');
+}
+
+.project-thumb-2 {
+  background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80');
+}
+
+.project-thumb-3 {
+  background-image: url('https://images.unsplash.com/photo-1523475472560-d2df97ec485c?auto=format&fit=crop&w=1200&q=80');
 }
 
 .project-content {
@@ -333,16 +437,18 @@ body {
 /* Contact Section */
 .contact {
   padding: 100px 20px;
-  background-color: var(--bg-white);
+  background-color: #1f2937;
 }
 
 .contact-form {
   max-width: 600px;
   margin: 0 auto;
-  background: var(--bg-light);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
   padding: 2.5rem;
   border-radius: 16px;
   box-shadow: var(--shadow-md);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .form-group {
@@ -356,6 +462,10 @@ body {
   color: var(--text-primary);
 }
 
+.contact .form-group label {
+  color: white;
+}
+
 .form-group input,
 .form-group textarea {
   width: 100%;
@@ -366,6 +476,19 @@ body {
   font-family: inherit;
   transition: all 0.3s ease;
   background: var(--bg-white);
+  color: var(--text-primary);
+}
+
+.contact .form-group input,
+.contact .form-group textarea {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.contact .form-group input::placeholder,
+.contact .form-group textarea::placeholder {
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .form-group input:focus,
@@ -373,6 +496,13 @@ body {
   outline: none;
   border-color: var(--primary-color);
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.contact .form-group input:focus,
+.contact .form-group textarea:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+  background: rgba(255, 255, 255, 0.15);
 }
 
 .form-group textarea {
